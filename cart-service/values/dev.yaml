@@ -1,4 +1,4 @@
 image:
-  repository: 071138597726.dkr.ecr.us-east-1.amazonaws.com/dev-shopsphere-cart-service
+  repository: 071138597726.dkr.ecr.us-east-1.amazonaws.com/shopsphere-cart-service
   tag: "1.0.0"
 replicaCount: 2

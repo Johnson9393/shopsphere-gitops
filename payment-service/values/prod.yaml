@@ -1,4 +1,4 @@
 image:
-  repository: 991232066823.dkr.ecr.us-east-1.amazonaws.com/prod-shopsphere-payment-service
+  repository: 991232066823.dkr.ecr.us-east-1.amazonaws.com/shopsphere-payment-service
   tag: "1.0.0"
 replicaCount: 2
