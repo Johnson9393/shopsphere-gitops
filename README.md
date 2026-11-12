@@ -65,3 +65,5 @@ Dev, QA, and UAT image names point at the non-prod registry. Pre-prod and prod i
 4. After the prod pull request merges, open Argo CD at `https://argocd.prod.infralabx.space` and press Sync.
 
 The platform that Argo CD runs on is [shopsphere-infra](https://github.com/Johnson9393/shopsphere-infra).
+
+Images and the private image buckets are copied to `us-west-1` as well as to the other account. Every environment rotates database, Redis, queue, and JWT passwords every 30 days with a Lambda. The application stores image URLs. It does not upload files, so there is no virus scan.
