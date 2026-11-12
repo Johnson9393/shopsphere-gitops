@@ -1,0 +1,4 @@
+image:
+  repository: 071138597726.dkr.ecr.us-east-1.amazonaws.com/uat-shopsphere-payment-service
+  tag: "1.0.0"
+replicaCount: 2

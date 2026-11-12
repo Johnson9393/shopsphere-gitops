@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-service-dev
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/Johnson9393/shopsphere-order-service.git
+      targetRevision: main
+      path: helm/order-service
+      helm:
+        valueFiles:
+          - $values/order-service/values/dev.yaml
+    - repoURL: https://github.com/Johnson9393/shopsphere-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shopsphere-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
