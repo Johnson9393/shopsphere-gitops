@@ -1,6 +1,20 @@
 # ShopSphere GitOps
 
-This repository is the only thing Argo CD deploys. Service repositories build images. This repository decides which image tag runs in each environment.
+This repository is the only thing Argo CD deploys.
+
+```mermaid
+flowchart LR
+  pr[Pull request checks] --> main[Merge to main]
+  main --> ecr[Signed image in dev ECR]
+  ecr --> dev[values/dev.yaml]
+  dev --> argo[Argo CD]
+  argo --> pods[Pods]
+  qa[QA UAT pre-prod prod pull request] --> argo
+```
+
+Traffic in the cluster still starts at Route 53 and CloudFront, then the ALB, the Ingress, and `api-gateway`, then the service pod. The full diagram is in the platform README. Docs mask account numbers: non-prod ends in `7726`, prod ends in `6823`, management ends in `5105`.
+
+Service repositories build images. This repository decides which image tag runs in each environment.
 
 ## Layout
 
