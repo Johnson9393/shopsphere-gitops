@@ -1,5 +1,14 @@
 # ShopSphere GitOps
 
+
+![Traffic from DNS to the pod](docs/traffic.svg)
+
+![Infrastructure availability, scale, and failure](docs/platform.svg)
+
+![DevSecOps pipeline](docs/pipeline.svg)
+
+
+
 This repository is the only thing Argo CD deploys.
 
 ```mermaid
