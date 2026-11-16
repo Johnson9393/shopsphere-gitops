@@ -66,4 +66,4 @@ Dev, QA, and UAT image names point at the non-prod registry. Pre-prod and prod i
 
 The platform that Argo CD runs on is [shopsphere-infra](https://github.com/Johnson9393/shopsphere-infra).
 
-Images and the private image buckets are copied to `us-west-1` as well as to the other account. Every environment creates the database password, the queue password, and the JWT with a Lambda. Terraform stores the secret name. External Secrets mounts the value. Redis uses IAM authentication, so no Redis password is stored. The Lambda rotates those passwords every 7 days. The application stores image URLs. It does not upload files, so there is no virus scan.
+Images and the private image buckets are copied to `us-west-1` as well as to the other account. Every environment creates the database password with a Lambda. Terraform stores the secret name. External Secrets mounts the value. Redis, MSK, and Cognito do not use a password. The Lambda rotates the database password every 7 days. The application stores image URLs. It does not upload files, so there is no virus scan.
