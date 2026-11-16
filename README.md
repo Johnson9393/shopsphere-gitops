@@ -21,7 +21,7 @@ flowchart LR
   qa[QA UAT pre-prod prod pull request] --> argo
 ```
 
-Traffic in the cluster still starts at Route 53 and CloudFront, then the ALB, the Ingress, and `api-gateway`, then the service pod. The full diagram is in the platform README. Docs mask account numbers: non-prod ends in `7726`, prod ends in `6823`, management ends in `5105`.
+Traffic starts at Route 53 and CloudFront. `/api/*` goes to Amazon API Gateway, then the load balancer, then the service pod. The full diagram is in the platform README. Docs mask account numbers: non-prod ends in `7726`, prod ends in `6823`, management ends in `5105`.
 
 Service repositories build images. This repository decides which image tag runs in each environment.
 
